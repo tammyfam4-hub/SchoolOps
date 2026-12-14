@@ -4644,7 +4644,7 @@ function renderAttHistory(){
         const statusLabel={'EA':'Full Day Absent','EA-partial':'Partial Day','SE':'School Event','SE-partial':'Partial School Event','early-departure':'Early Departure','T':'Tardy','UA':'Unexcused'}[a.status]||a.status;
         const col={'EA':'amber','EA-partial':'amber','early-departure':'blue','T':'blue','UA':'red'}[a.status]||'amber';
         const periodsStr=a.periods&&a.periods.length?' · '+a.periods.join(', '):'';
-        const subStr=a.sub?' · Sub: '+a.sub:a.periodSubs&&Object.keys(a.periodSubs).length?' · Subs: '+Object.values(a.periodSubs).join(', '):'';
+        const subStr=(function(){if(a.sub)return' · Sub: '+a.sub;var u=[];Object.values(a.periodSubs||{}).forEach(function(v){if(v&&u.indexOf(v)<0)u.push(v);});return u.length?(u.length===1?' · Sub: ':' · Subs: ')+u.join(', '):'';})();
         return`<div class="att-row">
           <div style="flex:1"><div class="att-name">${name}</div>
             <div class="att-meta"><span class="badge b-${col}">${statusLabel}</span>${periodsStr?'<span style="margin-left:6px">'+periodsStr+'</span>':''}${a.reason?'<span style="margin-left:6px;color:var(--t2)">'+a.reason+'</span>':''}</div>
